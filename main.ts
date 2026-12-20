@@ -1,9 +1,9 @@
-// The Funniest One-Line Excuse for Forgetting a Birthday
+// Excuse for forgetting a birthday, 200 chars max.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-const LINE = "I didn't forget your birthday \u2014 I scheduled your surprise for the exact moment you'd stopped expecting it, which, statistically, is today.";
-if (LINE.length < 1 || LINE.length > 200 || LINE.includes("\n")) throw new Error("line outside gate");
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
-mkdirSync(outputDir, { recursive: true });
-writeFileSync(join(outputDir, "entry.txt"), LINE + "\n", "utf8");
-console.log(`entry.txt written (${LINE.length} chars)`);
+const excuse = "I didn't forget your birthday — I scheduled your surprise for the exact moment you'd stopped expecting it, which, statistically, is today.";
+if (excuse.length > 200) throw new Error("excuse over 200 chars");
+const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+mkdirSync(outDir, { recursive: true });
+writeFileSync(join(outDir, "entry.txt"), excuse + "\n");
+console.log("excuse written:", excuse.length, "chars");
